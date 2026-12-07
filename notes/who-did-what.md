@@ -1,4 +1,11 @@
 # Who Did What
 
-
-24/10/2026 – Neda: Fitted logistic regression for injury versus training intensity, performed Wald test, interpreted odds ratio, created probability plot and documented results.
+Member	  Task completed	                                  Evidence
+Samira	Imported and checked match dataset	                R script
+Samira	Calculated descriptive statistics	                  Summary outputs
+Samira	Investigated home and away scoring patterns	        Boxplot
+Samira	Explored opponent rank and goals scored	            Scatterplot
+Samira	Fitted four candidate Poisson models	              R script
+Samira	Compared candidate models	                          AIC and LRT outputs
+Samira	Assessed model fit	                                Diagnostic plots
+eSamira	Interpreted results and confidence intervals	    Report draft
