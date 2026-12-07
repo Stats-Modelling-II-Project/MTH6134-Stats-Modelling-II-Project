@@ -8,4 +8,4 @@ Samira	Explored opponent rank and goals scored	            Scatterplot
 Samira	Fitted four candidate Poisson models	              R script
 Samira	Compared candidate models	                          AIC and LRT outputs
 Samira	Assessed model fit	                                Diagnostic plots
-eSamira	Interpreted results and confidence intervals	    Report draft
+Samira	Interpreted results and confidence intervals	      Report draft
