@@ -524,9 +524,35 @@ coefficients or p-values was considered less
 interpretable and insufficient for communicating
 effect sizes and uncertainty.
 
-**Evaluation:** Pending verification of the
-coefficient interpretation table and model-based
-predictions.
+**Evaluation:** The preliminary additive Poisson
+regression model estimated a home-to-away expected
+goal ratio of 2.000 (95% CI: 1.169–3.421,
+p = 0.01137).
+
+Holding opponent rank constant, Ashford was
+estimated to score 100% more goals at home
+than away.
+
+The expected goal ratio associated with a
+one-position increase in opponent rank was
+1.056 (95% CI: 1.016–1.097, p = 0.00507),
+corresponding to a 5.59% increase in expected
+goals after adjusting for match location.
+
+Model-based predictions indicated that expected
+home goals increased from 0.86 against the
+strongest opponent to 3.00 against the weakest
+opponent. Expected away goals increased from
+0.43 to 1.50.
+
+Both coefficient confidence intervals excluded
+one under the preliminary Poisson assumptions.
+
+The prediction plot communicated the estimated
+associations, observed match outcomes and
+uncertainty simultaneously. It also highlighted
+the unusual eight-goal observation requiring
+further diagnostic investigation.
 
 **Supporting evidence:**
 
@@ -536,11 +562,18 @@ predictions.
 - Q2_preliminary_coefficient_plot.png
 - Q2_preliminary_prediction_plot.png
 
-**Final decision:** Retain these outputs as
-preliminary interpretations of M3. Reassess the
-estimates and confidence intervals following
-diagnostic and sensitivity analyses before
-including them in the final report.
+**Final decision:** Retain the coefficient
+interpretation table, prediction tables and
+both graphs as preliminary analytical outputs.
+
+Prioritise the model-based prediction plot
+for potential inclusion in the final report
+because it directly addresses both components
+of the research question.
+
+All estimates, confidence intervals and
+conclusions remain subject to diagnostic
+assessment and sensitivity analysis by Abel.
 
 ---
 # Question 3 – Goals Conceded
