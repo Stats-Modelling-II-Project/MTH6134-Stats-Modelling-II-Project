@@ -195,7 +195,183 @@ write.csv(
   row.names = FALSE
 )
 
+# Checking results
 print(overall_stats)
 print(location_stats)
 print(goal_frequency)
 print(rank_stats)
+
+# 5. EXPLORATORY GRAPHS
+# ----------------------------------------------------------
+
+library(ggplot2)
+
+# Define the output folder
+graph_folder <- "outputs/exploratory graphs"
+
+# Ensure the output folder exists
+dir.create(graph_folder,
+           recursive = TRUE,
+           showWarnings = FALSE)
+
+# Set a consistent theme for all graphs
+theme_set(theme_minimal(base_size = 12))
+
+# 5.1 Distribution of goals scored
+
+p1 <- ggplot(q2_data, aes(x = goals_scored)) +
+  geom_bar(fill = "steelblue", colour = "white") +
+  scale_x_continuous(breaks = 0:8) +
+  labs(
+    title = "Distribution of Goals Scored",
+    x = "Goals scored per match",
+    y = "Number of matches"
+  )
+
+print(p1)
+
+ggsave(
+  file.path(graph_folder, "Q2_goals_scored_distribution.png"),
+  plot = p1,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# 5.2 Goals scored by match location
+
+p2 <- ggplot(
+  q2_data,
+  aes(x = home_away,
+      y = goals_scored,
+      fill = home_away)
+) +
+  geom_boxplot(
+    alpha = 0.6,
+    outlier.shape = NA,
+    width = 0.5
+  ) +
+  geom_jitter(
+    position = position_jitter(
+      width = 0.12,
+      height = 0,
+      seed = 6134
+    ),
+    alpha = 0.6,
+    size = 2
+  ) +
+  scale_fill_manual(
+    values = c("Away" = "grey70",
+               "Home" = "steelblue")
+  ) +
+  scale_y_continuous(breaks = 0:8) +
+  labs(
+    title = "Goals Scored by Match Location",
+    x = "Match location",
+    y = "Goals scored"
+  ) +
+  theme(legend.position = "none")
+
+print(p2)
+
+ggsave(
+  file.path(graph_folder, "Q2_goals_scored_home_away.png"),
+  plot = p2,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# 5.3 Goals scored against opponent rank
+
+p3 <- ggplot(
+  q2_data,
+  aes(x = opponent_rank,
+      y = goals_scored)
+) +
+  geom_point(
+    position = position_jitter(
+      width = 0.15,
+      height = 0,
+      seed = 6134
+    ),
+    colour = "steelblue",
+    size = 2.5,
+    alpha = 0.7
+  ) +
+  geom_smooth(
+    method = "glm",
+    formula = y ~ x,
+    method.args = list(family = poisson()),
+    se = TRUE,
+    colour = "darkblue"
+  ) +
+  scale_x_continuous(breaks = seq(1, 24, by = 2)) +
+  scale_y_continuous(breaks = 0:8) +
+  labs(
+    title = "Goals Scored Against Opponent Rank",
+    x = "Opponent rank (higher = weaker opponent)",
+    y = "Goals scored"
+  )
+
+print(p3)
+
+ggsave(
+  file.path(graph_folder, "Q2_goals_scored_opponent_rank.png"),
+  plot = p3,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# 5.4 Goals scored against opponent rank by location
+
+p4 <- ggplot(
+  q2_data,
+  aes(x = opponent_rank,
+      y = goals_scored,
+      colour = home_away)
+) +
+  geom_point(
+    position = position_jitter(
+      width = 0.15,
+      height = 0,
+      seed = 6134
+    ),
+    size = 2.5,
+    alpha = 0.7
+  ) +
+  geom_smooth(
+    method = "glm",
+    formula = y ~ x,
+    method.args = list(family = poisson()),
+    se = FALSE
+  ) +
+  scale_colour_manual(
+    values = c("Away" = "darkorange",
+               "Home" = "steelblue")
+  ) +
+  scale_x_continuous(breaks = seq(1, 24, by = 2)) +
+  scale_y_continuous(breaks = 0:8) +
+  labs(
+    title = "Goals Scored by Opponent Rank and Location",
+    x = "Opponent rank (higher = weaker opponent)",
+    y = "Goals scored",
+    colour = "Match location"
+  ) +
+  theme(legend.position = "bottom")
+
+print(p4)
+
+ggsave(
+  file.path(graph_folder, "Q2_goals_rank_by_location.png"),
+  plot = p4,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# 5.5 Investigate unusually high scoring observation
+
+matches[matches$goals_scored == 8, ]
+
