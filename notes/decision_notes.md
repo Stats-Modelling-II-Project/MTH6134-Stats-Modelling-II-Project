@@ -576,6 +576,58 @@ conclusions remain subject to diagnostic
 assessment and sensitivity analysis by Abel.
 
 ---
+## Decision 3.8 – Q2: Preliminary Analysis Handover
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Retain the additive Poisson regression
+model (M3) as the preferred preliminary model and
+proceed to independent diagnostic assessment.
+
+**Justification:** M3 achieved the lowest AIC and BIC,
+and likelihood ratio tests supported retaining both
+explanatory variables without an interaction.
+
+However, model selection criteria alone do not
+establish model adequacy.
+
+The unusual eight-goal observation, potential
+overdispersion and possible dependence between
+fixtures require further investigation.
+
+**Alternatives considered:**
+
+- Accepting M3 without further validation.
+- Immediately excluding the eight-goal observation.
+- Immediately replacing the Poisson model with
+  an alternative count regression model.
+
+These approaches were not selected because further
+diagnostic evidence is required.
+
+**Evaluation:** Preliminary exploratory analysis,
+model fitting, model comparison and statistical
+interpretation have been completed.
+
+**Supporting evidence:**
+
+- Q2_Samira_goals_scored.R
+- Q2_model_comparison.csv
+- Q2_likelihood_ratio_tests.csv
+- Q2_preliminary_coefficient_interpretation.csv
+- Q2_preliminary_prediction_plot.png
+- Q2_handover.md
+
+**Final decision:** Proceed with diagnostic and
+sensitivity analyses before confirming the final
+model and statistical conclusions.
+
+**Status:** Preliminary analysis complete;
+final model validation pending.
+
+---
 # Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent
