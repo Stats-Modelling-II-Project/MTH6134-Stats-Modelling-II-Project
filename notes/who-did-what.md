@@ -17,6 +17,8 @@ record whenever they complete a meaningful task.
 | 09/12/2026 | Samira | Q2 | Produced four exploratory visualisations examining the distribution of goals scored, home and away scoring performance, opponent rank and the combined association between match location and opponent rank. Investigated the unusual eight-goal observation. | `Q2_Samira_goals_scored.R` and four Q2 PNG files in Exploratory Graphs |
 | 09/12/2026 | Samira | Q2 | Specified and fitted five candidate Poisson regression models, including intercept-only, single-predictor, additive and interaction models. Checked model convergence and sample sizes and extracted preliminary coefficient estimates. | `Q2_Samira_goals_scored.R`, `Q2_candidate_model_coefficients.csv` |
 | 09/12/2026 | Samira | Q2 | Compared five candidate Poisson regression models using AIC, BIC and likelihood ratio tests. Produced model comparison tables and a Delta AIC visualisation, and identified the preferred preliminary model for diagnostic assessment. | `Q2_Samira_goals_scored.R`, `Q2_model_comparison.csv`, `Q2_likelihood_ratio_tests.csv`, `Q2_model_AIC_comparison.png` |
+| 09/12/2026 | Samira | Q2 | Conducted formal model comparison using AIC, BIC and six likelihood ratio tests. Produced model comparison tables and a Delta AIC visualisation. Identified and statistically justified the additive Poisson regression model (M3) as the preferred preliminary model. | `Q2_Samira_goals_scored.R`, `Q2_model_comparison.csv`, `Q2_likelihood_ratio_tests.csv`, `Q2_model_AIC_comparison.png` |
+
 
 
 ## Instructions
