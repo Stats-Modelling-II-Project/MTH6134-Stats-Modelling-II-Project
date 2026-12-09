@@ -11,6 +11,7 @@ record whenever they complete a meaningful task.
 | Date | Member | Question | Task completed | Evidence / file |
 |---|---|---|---|---|
 | | | | | |
+| 09/12/2026 | Samira | Q2 | Imported and inspected the match dataset, identified relevant variables and examined data types, missing values, match locations and goals scored frequencies. | `Q2_Samira_goals_scored.R` |
 
 ## Instructions
 
