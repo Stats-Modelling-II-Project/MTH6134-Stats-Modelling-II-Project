@@ -270,7 +270,45 @@ Assess overdispersion and the influence of the
 eight-goal observation after model fitting.
 
 ---
+## Decision 5.4 – Q2:Exploratory Visualisations
 
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Produce four exploratory visualisations
+to investigate the distribution of goals scored,
+differences between home and away matches, the
+association with opponent rank and the potential
+interaction between both explanatory variables.
+
+**Justification:** Visual exploration complements
+descriptive statistics and helps identify patterns,
+variability, unusual observations and potential
+relationships that may inform model specification.
+
+**Statistical approach:** Use a frequency plot,
+a boxplot with individual observations and
+scatterplots with exploratory Poisson regression
+curves.
+
+**Evaluation:** Pending review of the completed
+exploratory graphs.
+
+**Supporting evidence:**
+
+- Q2_goals_scored_distribution.png
+- Q2_goals_scored_home_away.png
+- Q2_goals_scored_opponent_rank.png
+- Q2_goals_rank_by_location.png
+
+**Final decision:** Retain the eight-goal observation
+for initial modelling. Assess its influence during
+subsequent model diagnostics. Candidate model
+specifications will be informed by the exploratory
+findings.
+
+---
 # Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent
