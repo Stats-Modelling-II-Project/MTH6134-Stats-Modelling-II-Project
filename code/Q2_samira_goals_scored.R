@@ -195,3 +195,7 @@ write.csv(
   row.names = FALSE
 )
 
+print(overall_stats)
+print(location_stats)
+print(goal_frequency)
+print(rank_stats)
