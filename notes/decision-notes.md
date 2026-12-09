@@ -489,6 +489,60 @@ assessment, dispersion checks and sensitivity
 analysis of the eight-goal observation.
 
 ---
+## Decision 3.7 – Q2: Preliminary Model Interpretation
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Interpret the additive Poisson regression
+model using exponentiated coefficients, percentage
+changes, 95% confidence intervals and model-based
+predictions.
+
+**Justification:** Poisson regression coefficients
+are estimated on the log scale. Exponentiating the
+coefficients allows their interpretation as expected
+goal ratios.
+
+Confidence intervals quantify uncertainty surrounding
+the estimated associations, while model-based
+predictions communicate the practical implications
+of the fitted model.
+
+**Statistical approach:**
+
+- Exponentiate regression coefficients.
+- Calculate 95% Wald confidence intervals.
+- Calculate percentage changes in expected goals.
+- Generate predicted mean goals across opponent ranks
+  for home and away matches.
+- Construct coefficient and prediction plots.
+
+**Alternatives considered:** Reporting only log-scale
+coefficients or p-values was considered less
+interpretable and insufficient for communicating
+effect sizes and uncertainty.
+
+**Evaluation:** Pending verification of the
+coefficient interpretation table and model-based
+predictions.
+
+**Supporting evidence:**
+
+- Q2_preliminary_coefficient_interpretation.csv
+- Q2_preliminary_model_predictions.csv
+- Q2_preliminary_selected_predictions.csv
+- Q2_preliminary_coefficient_plot.png
+- Q2_preliminary_prediction_plot.png
+
+**Final decision:** Retain these outputs as
+preliminary interpretations of M3. Reassess the
+estimates and confidence intervals following
+diagnostic and sensitivity analyses before
+including them in the final report.
+
+---
 # Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent
