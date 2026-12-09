@@ -1,0 +1,3 @@
+"Location","Matches","Total_Goals","Mean","Median","SD","Variance","Minimum","Maximum","Zero_Goal_Matches"
+"Away",23,20,0.869565217391304,1,0.86887324245971,0.75494071146245,0,3,9
+"Home",23,40,1.73913043478261,2,1.7113894223527,2.92885375494071,0,8,5

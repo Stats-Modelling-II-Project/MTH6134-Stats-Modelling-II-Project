@@ -37,6 +37,7 @@ table(matches$goals_scored)
 # Check the range of opponent rankings
 range(matches$opponent_rank)
 
+
 # 3. DATA PREPARATION
 # ----------------------------------------------------------
 
@@ -78,4 +79,71 @@ colSums(is.na(q2_data))
 str(q2_data)
 summary(q2_data)
 dim(q2_data)
+
+
+# 4. DESCRIPTIVE STATISTICS
+# ----------------------------------------------------------
+
+# 4.1 Overall goals scored statistics
+
+overall_stats <- data.frame(
+  Matches = nrow(q2_data),
+  Total_Goals = sum(q2_data$goals_scored),
+  Mean = mean(q2_data$goals_scored),
+  Median = median(q2_data$goals_scored),
+  SD = sd(q2_data$goals_scored),
+  Variance = var(q2_data$goals_scored),
+  Minimum = min(q2_data$goals_scored),
+  Maximum = max(q2_data$goals_scored),
+  Zero_Goal_Matches = sum(q2_data$goals_scored == 0)
+)
+
+# Display results
+print(overall_stats)
+
+# Save descriptive statistics
+write.csv(
+  overall_stats,
+  "outputs/descriptive statistics/Q2_overall_summary.csv",
+  row.names = FALSE
+)
+
+
+# 4.2 Goals scored by match location
+
+location_stats <- do.call(
+  rbind,
+  lapply(split(q2_data$goals_scored,
+               q2_data$home_away),
+         function(x) {
+           data.frame(
+             Matches = length(x),
+             Total_Goals = sum(x),
+             Mean = mean(x),
+             Median = median(x),
+             SD = sd(x),
+             Variance = var(x),
+             Minimum = min(x),
+             Maximum = max(x),
+             Zero_Goal_Matches = sum(x == 0)
+           )
+         })
+)
+
+# Add match location as a column
+location_stats <- data.frame(
+  Location = rownames(location_stats),
+  location_stats,
+  row.names = NULL
+)
+
+# Display results
+print(location_stats)
+
+# Save results
+write.csv(
+  location_stats,
+  "outputs/descriptive Statistics/Q2_home_away_summary.csv",
+  row.names = FALSE
+)
 
