@@ -702,3 +702,9 @@ preferred_model <- m3
 
 summary(preferred_model)
 
+# Checking results and graphs
+
+print(model_comparison)
+print(lrt_table)
+print(best_aic_model)
+print(best_bic_model)
