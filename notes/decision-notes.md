@@ -12,7 +12,7 @@ The document will be updated as the analysis progresses.
 
 # General Project Decisions
 
-## Decision G.1 – Research Question Selection
+## Decision 1 – Research Question Selection
 
 **Date:** 09/12/26
 
@@ -40,7 +40,7 @@ the module.
 
 ---
 
-## Decision G.2 – Allocation of Responsibilities
+## Decision 2 – Allocation of Responsibilities
 
 **Date:** 09/12/26
 
@@ -64,7 +64,7 @@ final report.
 
 ---
 
-## Decision G.3 – Shared Workspace and Reproducibility
+## Decision 3 – Shared Workspace and Reproducibility
 
 **Date:** 09/12/26
 
@@ -104,7 +104,7 @@ during the season?
 
 **Dataset:** league_players.csv
 
-## Decision Q1.1 – Initial Model Choice
+## Decision 4 – Q1: Initial Model Choice
 
 **Date:** 09/12/26
 
@@ -150,7 +150,7 @@ Ashford United?
 
 **Dataset:** ashford_matches.csv
 
-## Decision Q2.1 – Initial Model Choice
+## Decision 5 – Q2: Initial Model Choice
 
 **Date:** 09/12/26
 
@@ -194,7 +194,7 @@ by Ashford United?
 
 **Dataset:** ashford_matches.csv
 
-## Decision Q3.1 – Initial Model Choice
+## Decision 6 – Q3: Initial Model Choice
 
 **Date:** 09/12/26
 
