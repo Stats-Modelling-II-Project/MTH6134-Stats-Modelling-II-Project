@@ -57,7 +57,6 @@ The additional dataset, `ashford_matches_individual.csv`, is reserved for indepe
 **04 - Notes**
 - `who-did-what.md`
 - `decision-notes.md`
-- `meeting-minutes.md`
 
 **05 - Reports**
 - Group Report

@@ -217,6 +217,59 @@ coding for the initial exploratory analysis and
 candidate models.
 
 ---
+## Decision 5.3 – Q2: Exploratory Statistical Approach
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Examine overall scoring performance,
+descriptive statistics by match location, the frequency
+distribution of goals scored and the preliminary
+association between opponent rank and goals scored.
+
+**Justification:** These summaries provide an initial
+understanding of the response distribution, potential
+home advantage and the association between opponent
+strength and attacking performance before fitting
+statistical models.
+
+**Statistical approach:** Compare the overall mean and
+variance of goals scored as a preliminary exploration
+of dispersion. Use Spearman correlation to examine
+the monotonic association between opponent rank and
+goals scored.
+
+**Evaluation:** Across 46 matches, Ashford United scored
+an average of 1.304 goals per match, with a variance
+of 1.994, suggesting potential overdispersion.
+
+The average number of goals scored at home (1.739)
+was twice that scored away (0.870), indicating a
+potential home advantage.
+
+Spearman correlation between opponent rank and goals
+scored was 0.289, suggesting a weak positive
+monotonic association.
+
+One unusual observation of eight goals scored was
+identified. This observation will be retained at
+this stage and investigated during model diagnostics.
+
+**Supporting evidence:**
+
+- Q2_overall_summary.csv
+- Q2_home_away_summary.csv
+- Q2_goal_frequency.csv
+- Q2_opponent_rank_summary.csv
+
+**Final decision:** Proceed with exploratory
+visualisations and retain both match location and
+opponent rank as candidate explanatory variables.
+Assess overdispersion and the influence of the
+eight-goal observation after model fitting.
+
+---
 
 # Question 3 – Goals Conceded
 
