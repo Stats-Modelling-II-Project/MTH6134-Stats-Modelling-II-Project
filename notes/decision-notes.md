@@ -216,13 +216,12 @@ analysis.
 coding for the initial exploratory analysis and
 candidate models.
 
-## Decision Q2.3 – Exploratory Statistical Approach
+---
+## Decision 5.3 – Q2: Exploratory Statistical Approach
 
 **Date:** 09/12/2026
 
 **Contributors:** Samira
-
----
 
 **Decision:** Examine overall scoring performance,
 descriptive statistics by match location, the frequency
