@@ -83,7 +83,6 @@ dim(q2_data)
 
 # 4. DESCRIPTIVE STATISTICS
 # ----------------------------------------------------------
-
 # 4.1 Overall goals scored statistics
 
 overall_stats <- data.frame(
@@ -107,7 +106,6 @@ write.csv(
   "outputs/descriptive statistics/Q2_overall_summary.csv",
   row.names = FALSE
 )
-
 
 # 4.2 Goals scored by match location
 
@@ -144,6 +142,56 @@ print(location_stats)
 write.csv(
   location_stats,
   "outputs/descriptive Statistics/Q2_home_away_summary.csv",
+  row.names = FALSE
+)
+
+# 4.3 Frequency distribution of goals scored
+
+goal_frequency <- as.data.frame(
+  table(q2_data$goals_scored)
+)
+
+# Rename columns
+names(goal_frequency) <- c("Goals_Scored", "Frequency")
+
+# Calculate percentages
+goal_frequency$Percentage <- round(
+  100 * goal_frequency$Frequency / nrow(q2_data),
+  2
+)
+
+# Display results
+print(goal_frequency)
+
+# Save results
+write.csv(
+  goal_frequency,
+  "outputs/descriptive statistics/Q2_goal_frequency.csv",
+  row.names = FALSE
+)
+
+#4.4 Opponent rank descriptive statistics
+
+rank_stats <- data.frame(
+  Mean_Rank = mean(q2_data$opponent_rank),
+  Median_Rank = median(q2_data$opponent_rank),
+  SD_Rank = sd(q2_data$opponent_rank),
+  Minimum_Rank = min(q2_data$opponent_rank),
+  Maximum_Rank = max(q2_data$opponent_rank),
+  Spearman_Correlation = cor(
+    q2_data$opponent_rank,
+    q2_data$goals_scored,
+    method = "spearman"
+  )
+)
+
+# Display results
+print(rank_stats)
+
+# Save results
+write.csv(
+  rank_stats,
+  "outputs/descriptive statistics/Q2_opponent_rank_summary.csv",
   row.names = FALSE
 )
 
