@@ -334,7 +334,7 @@ specifications will be informed by the exploratory
 findings.
 
 ---
-## Decision 3.5 – Q3: Candidate Model Specifications
+## Decision 3.5 – Q2: Candidate Model Specifications
 
 **Date:** 09/12/2026
 
@@ -415,6 +415,49 @@ before proceeding to diagnostic assessment.
 Final model selection remains subject to dispersion
 assessment, residual diagnostics and sensitivity
 analysis of the eight-goal observation.
+
+---
+## Decision Q3.6 – Q2: Model Comparison and Preliminary Selection
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Compare the five candidate Poisson
+regression models using AIC, BIC and likelihood
+ratio tests between nested models.
+
+**Justification:** AIC and BIC assess the balance
+between model fit and complexity. Likelihood ratio
+tests assess whether additional explanatory terms
+provide a statistically significant improvement
+in model fit under the assumed Poisson framework.
+
+Using these criteria together supports a more
+transparent and statistically justified model
+selection process.
+
+**Alternatives considered:**
+
+- Intercept-only model (M0).
+- Match location model (M1).
+- Opponent rank model (M2).
+- Additive model (M3).
+- Interaction model (M4).
+
+**Evaluation:** Pending verification of the formal
+model comparison results.
+
+**Supporting evidence:**
+
+- Q2_model_comparison.csv
+- Q2_likelihood_ratio_tests.csv
+- Q2_model_AIC_comparison.png
+
+**Final decision:** Provisionally prefer the additive
+Poisson regression model (M3), subject to confirmation
+of the model comparison results, diagnostic assessment
+and sensitivity analysis.
 
 ---
 # Question 3 – Goals Conceded
