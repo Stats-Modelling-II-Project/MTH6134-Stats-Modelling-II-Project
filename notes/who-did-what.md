@@ -12,6 +12,8 @@ record whenever they complete a meaningful task.
 |---|---|---|---|---|
 | | | | | |
 | 09/12/2026 | Samira | Q2 | Imported and inspected the match dataset, identified relevant variables and examined data types, missing values, match locations and goals scored frequencies. | `Q2_Samira_goals_scored.R` |
+| 09/12/2026 | Samira | Q2 | Prepared the Q2 dataset, checked variable validity, coded match location as a categorical factor with Away as the reference category, and retained opponent rank as a numerical predictor. | `Q2_Samira_goals_scored.R`, `decision-notes.md` (Q2.2) |
+
 
 ## Instructions
 
