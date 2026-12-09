@@ -1,4 +1,4 @@
-# Question 2 – Preliminary Analysis and Handover
+# Question 2 - Preliminary Analysis and Handover
 
 **Prepared by:** Samira  
 **Date:** 09/12/2026  
