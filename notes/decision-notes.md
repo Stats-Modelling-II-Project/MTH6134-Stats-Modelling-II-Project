@@ -150,7 +150,7 @@ Ashford United?
 
 **Dataset:** ashford_matches.csv
 
-## Decision 5 – Q2: Initial Model Choice
+## Decision 5.1 – Q2: Initial Model Choice
 
 **Date:** 09/12/26
 
@@ -181,6 +181,40 @@ that the Poisson model is unsuitable.
 and diagnostic assessment.
 
 **Final decision:** To be confirmed following the analysis.
+
+---
+## Decision 5.2 – Q2: Data Preparation and Variable Coding
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Retain goals_scored as the count response,
+convert home_away into a categorical factor with Away
+as the reference category, and initially treat
+opponent_rank as a numerical explanatory variable.
+
+**Justification:** Using Away as the reference category
+allows the home advantage association to be interpreted
+relative to away matches. Treating opponent rank as
+numerical provides a parsimonious modelling approach
+given the limited sample size of 46 matches.
+
+**Alternatives considered:** Using Home as the reference
+category or treating opponent rank as a categorical
+variable.
+
+**Evaluation:** Variable types, missing values, valid
+goal counts and opponent rankings were checked during
+data preparation. The suitability of treating opponent
+rank as numerical will be assessed during subsequent
+analysis.
+
+**Supporting evidence:** Q2_Samira_goals_scored.R
+
+**Final decision:** Proceed with the proposed variable
+coding for the initial exploratory analysis and
+candidate models.
 
 ---
 
