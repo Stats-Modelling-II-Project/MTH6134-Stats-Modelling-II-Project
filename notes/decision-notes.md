@@ -12,7 +12,7 @@ The document will be updated as the analysis progresses.
 
 # General Project Decisions
 
-## Decision 1 – Research Question Selection
+## Decision 1.1 – Research Question Selection
 
 **Date:** 09/12/26
 
@@ -40,7 +40,7 @@ the module.
 
 ---
 
-## Decision 2 – Allocation of Responsibilities
+## Decision 1.2 – Allocation of Responsibilities
 
 **Date:** 09/12/26
 
@@ -64,7 +64,7 @@ final report.
 
 ---
 
-## Decision 3 – Shared Workspace and Reproducibility
+## Decision 1.3 – Shared Workspace and Reproducibility
 
 **Date:** 09/12/26
 
@@ -104,7 +104,7 @@ during the season?
 
 **Dataset:** league_players.csv
 
-## Decision 4 – Q1: Initial Model Choice
+## Decision 2 – Q1: Initial Model Choice
 
 **Date:** 09/12/26
 
@@ -150,7 +150,7 @@ Ashford United?
 
 **Dataset:** ashford_matches.csv
 
-## Decision 5.1 – Q2: Initial Model Choice
+## Decision 3.1 – Q2: Initial Model Choice
 
 **Date:** 09/12/26
 
@@ -183,7 +183,7 @@ and diagnostic assessment.
 **Final decision:** To be confirmed following the analysis.
 
 ---
-## Decision 5.2 – Q2: Data Preparation and Variable Coding
+## Decision 3.2 – Q2: Data Preparation and Variable Coding
 
 **Date:** 09/12/2026
 
@@ -217,7 +217,7 @@ coding for the initial exploratory analysis and
 candidate models.
 
 ---
-## Decision 5.3 – Q2: Exploratory Statistical Approach
+## Decision 3.3 – Q2: Exploratory Statistical Approach
 
 **Date:** 09/12/2026
 
@@ -270,7 +270,7 @@ Assess overdispersion and the influence of the
 eight-goal observation after model fitting.
 
 ---
-## Decision 5.4 – Q2:Exploratory Visualisations
+## Decision 3.4 – Q2:Exploratory Visualisations
 
 **Date:** 09/12/2026
 
@@ -292,8 +292,36 @@ a boxplot with individual observations and
 scatterplots with exploratory Poisson regression
 curves.
 
-**Evaluation:** Pending review of the completed
-exploratory graphs.
+**Evaluation:** The frequency plot revealed a positively
+skewed distribution, with approximately 87% of matches
+involving between zero and two goals.
+
+The boxplot indicated higher median goals scored at
+home (2) than away (1), alongside greater overall
+variability in home scoring performance.
+
+The exploratory Poisson regression curve indicated
+a positive association between opponent rank and
+goals scored.
+
+The location-specific curves suggested that the
+association between opponent rank and goals scored
+may differ between home and away matches, motivating
+investigation of a potential interaction.
+
+Observation 8 was identified as an 8-0 home victory
+against the opponent ranked 24th. Although unusual,
+there is currently no evidence that this observation
+is erroneous.
+
+**Final decision:** Retain match location and opponent
+rank as candidate explanatory variables. Compare
+additive and interaction Poisson regression models.
+
+Retain the eight-goal observation for initial
+modelling and assess its influence through diagnostic
+and sensitivity analyses before confirming the
+final model.
 
 **Supporting evidence:**
 
@@ -319,7 +347,7 @@ by Ashford United?
 
 **Dataset:** ashford_matches.csv
 
-## Decision 6 – Q3: Initial Model Choice
+## Decision 4 – Q3: Initial Model Choice
 
 **Date:** 09/12/26
 
