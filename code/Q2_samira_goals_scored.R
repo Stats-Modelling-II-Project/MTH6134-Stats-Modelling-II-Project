@@ -515,3 +515,190 @@ summary(m1)
 summary(m2)
 summary(m3)
 summary(m4)
+
+
+# 7. MODEL COMPARISON AND SELECTION
+# ----------------------------------------------------------
+
+# 7.1 Compare candidate models using AIC and BIC
+
+model_comparison <- data.frame(
+  Model = names(candidate_models),
+  Specification = c(
+    "Intercept only",
+    "Match location",
+    "Opponent rank",
+    "Additive model",
+    "Interaction model"
+  ),
+  Parameters = sapply(candidate_models, function(m) {
+    length(coef(m))
+  }),
+  AIC = sapply(candidate_models, AIC),
+  BIC = sapply(candidate_models, BIC),
+  Residual_Deviance = sapply(candidate_models, deviance),
+  Residual_DF = sapply(candidate_models, df.residual),
+  row.names = NULL
+)
+
+# Calculate differences from the lowest AIC and BIC
+model_comparison$Delta_AIC <-
+  model_comparison$AIC - min(model_comparison$AIC)
+
+model_comparison$Delta_BIC <-
+  model_comparison$BIC - min(model_comparison$BIC)
+
+# Rank models by AIC
+model_comparison <- model_comparison[
+  order(model_comparison$AIC), ]
+
+# Display results
+print(model_comparison)
+
+# Save model comparison table
+write.csv(
+  model_comparison,
+  file.path(model_folder, "Q2_model_comparison.csv"),
+  row.names = FALSE
+)
+
+# 7.2 Likelihood ratio tests between nested models
+
+# Does match location improve the baseline model?
+lrt_01 <- anova(m0, m1, test = "Chisq")
+
+# Does opponent rank improve the baseline model?
+lrt_02 <- anova(m0, m2, test = "Chisq")
+
+# Does opponent rank improve the location-only model?
+lrt_13 <- anova(m1, m3, test = "Chisq")
+
+# Does match location improve the rank-only model?
+lrt_23 <- anova(m2, m3, test = "Chisq")
+
+# Does the interaction improve the additive model?
+lrt_34 <- anova(m3, m4, test = "Chisq")
+
+# Does the additive model improve the baseline model?
+lrt_03 <- anova(m0, m3, test = "Chisq")
+
+# Display all likelihood ratio tests
+print(lrt_01)
+print(lrt_02)
+print(lrt_13)
+print(lrt_23)
+print(lrt_34)
+print(lrt_03)
+
+# 7.3 Summarise likelihood ratio tests
+
+lrt_results <- list(
+  "M0 vs M1" = lrt_01,
+  "M0 vs M2" = lrt_02,
+  "M1 vs M3" = lrt_13,
+  "M2 vs M3" = lrt_23,
+  "M3 vs M4" = lrt_34,
+  "M0 vs M3" = lrt_03
+)
+
+lrt_table <- do.call(
+  rbind,
+  lapply(names(lrt_results), function(comparison) {
+    
+    result <- lrt_results[[comparison]]
+    
+    data.frame(
+      Comparison = comparison,
+      DF = result$Df[2],
+      Deviance_Difference = result$Deviance[2],
+      P_Value = result[["Pr(>Chi)"]][2]
+    )
+  })
+)
+
+# Indicate statistical significance
+lrt_table$Significant_5_Percent <-
+  lrt_table$P_Value < 0.05
+
+# Display results
+print(lrt_table)
+
+# Save likelihood ratio test results
+write.csv(
+  lrt_table,
+  file.path(model_folder,
+            "Q2_likelihood_ratio_tests.csv"),
+  row.names = FALSE
+)
+
+# 7.4 Visualise model comparison
+
+p5 <- ggplot(
+  model_comparison,
+  aes(
+    x = reorder(Model, -Delta_AIC),
+    y = Delta_AIC,
+    fill = Model == "M3"
+  )
+) +
+  geom_col(width = 0.65) +
+  geom_text(
+    aes(label = round(Delta_AIC, 2)),
+    hjust = -0.2,
+    size = 4
+  ) +
+  geom_hline(
+    yintercept = 2,
+    linetype = "dashed",
+    colour = "grey40"
+  ) +
+  scale_fill_manual(
+    values = c("TRUE" = "steelblue",
+               "FALSE" = "grey70")
+  ) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  coord_flip() +
+  labs(
+    title = "Comparison of Candidate Poisson Models",
+    subtitle = "Lower Delta AIC indicates greater relative support",
+    x = "Candidate model",
+    y = "Delta AIC"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none")
+
+print(p5)
+
+ggsave(
+  file.path(model_folder,
+            "Q2_model_AIC_comparison.png"),
+  plot = p5,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# 7.5 Identify the preferred preliminary model
+
+# Identify the model with the lowest AIC
+best_aic_model <- model_comparison$Model[
+  which.min(model_comparison$AIC)
+]
+
+# Identify the model with the lowest BIC
+best_bic_model <- model_comparison$Model[
+  which.min(model_comparison$BIC)
+]
+
+print(best_aic_model)
+print(best_bic_model)
+
+# Preliminary selection based on model comparison
+# Subject to diagnostic and sensitivity analyses
+
+preferred_model <- m3
+
+summary(preferred_model)
+
