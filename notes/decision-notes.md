@@ -1,4 +1,4 @@
-# MTH6134 Group Project – Decision Notes
+# Decision Notes
 
 ## Purpose
 
@@ -335,6 +335,60 @@ for initial modelling. Assess its influence during
 subsequent model diagnostics. Candidate model
 specifications will be informed by the exploratory
 findings.
+
+---
+## Decision 3.5 – Q3: Candidate Model Specifications
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Fit five candidate Poisson regression
+models using a log link function.
+
+- M0: Intercept-only model.
+- M1: Match location only.
+- M2: Opponent rank only.
+- M3: Match location and opponent rank.
+- M4: Match location, opponent rank and their
+  interaction.
+
+**Justification:** The response variable consists of
+non-negative integer counts. A Poisson regression
+model provides an appropriate initial modelling
+framework.
+
+The intercept-only model provides a baseline, while
+the single-predictor models allow investigation of
+each explanatory variable separately.
+
+The additive model allows both explanatory variables
+to be considered simultaneously.
+
+The interaction model was motivated by exploratory
+visualisations suggesting that the association
+between opponent rank and goals scored may differ
+between home and away matches.
+
+**Alternatives considered:** Negative binomial and
+quasi-Poisson regression may be considered if
+subsequent diagnostics indicate overdispersion.
+Alternative functional forms for opponent rank may
+also be investigated if required.
+
+**Evaluation:** Pending formal model comparison
+using AIC and likelihood ratio tests, followed by
+diagnostic assessment.
+
+**Supporting evidence:**
+
+- Q2_Samira_goals_scored.R
+- Q2_candidate_model_coefficients.csv
+
+**Final decision:** Retain all five candidate models
+for formal comparison. The final model will be
+selected following model comparison, diagnostic
+assessment and sensitivity analysis.
 
 ---
 # Question 3 – Goals Conceded
