@@ -445,8 +445,32 @@ selection process.
 - Additive model (M3).
 - Interaction model (M4).
 
-**Evaluation:** Pending verification of the formal
-model comparison results.
+**Evaluation:** The additive Poisson regression model
+(M3) achieved the lowest AIC (133.4326) and BIC
+(138.9186) among the five candidate models.
+
+Likelihood ratio tests demonstrated that adding
+opponent rank to the location-only model significantly
+improved model fit (p = 0.00405).
+
+Similarly, adding match location to the opponent
+rank-only model significantly improved model fit
+(p = 0.00914).
+
+The additive model also significantly improved fit
+relative to the intercept-only model
+(p = 0.000537).
+
+Although the interaction model (M4) had a Delta AIC
+of 1.639, indicating relatively similar support
+under AIC, it had a higher BIC and the likelihood
+ratio test provided insufficient evidence that
+including the interaction improved model fit
+(p = 0.54793).
+
+These findings support retaining both explanatory
+variables without an interaction under the initial
+Poisson modelling assumptions.
 
 **Supporting evidence:**
 
@@ -454,10 +478,15 @@ model comparison results.
 - Q2_likelihood_ratio_tests.csv
 - Q2_model_AIC_comparison.png
 
-**Final decision:** Provisionally prefer the additive
-Poisson regression model (M3), subject to confirmation
-of the model comparison results, diagnostic assessment
-and sensitivity analysis.
+**Final decision:** Select the additive Poisson
+regression model (M3) as the preferred preliminary
+model because it achieves the lowest AIC and BIC,
+retains both relevant explanatory variables and
+avoids unnecessary model complexity.
+
+Final model selection remains subject to diagnostic
+assessment, dispersion checks and sensitivity
+analysis of the eight-goal observation.
 
 ---
 # Question 3 – Goals Conceded
