@@ -1,31 +1,228 @@
-# Decision Notes
-## Week 4 – Binomial Logistic Regression
+# MTH6134 Group Project – Decision Notes
 
-### Research Question
-Is training intensity associated with injury probability among football players in the Midland Premier League 2023/24?
+## Purpose
 
-### Model Selection
-Selected binomial logistic regression because the response variable, injured, is binary (1 = injured, 0 = not injured).
+This document records the decisions made throughout the
+group project, including statistical justifications,
+alternatives considered and supporting evidence.
 
-- Response variable: injured
-- Explanatory variable: training_load (scored from 1 to 5)
-- Model: injured ~ training_load
-- Link function: Logit
+The document will be updated as the analysis progresses.
 
-### Hypotheses
-**Null hypothesis (H₀): β₁ = 0** There is no association between training intensity and the odds of injury.
+---
 
-**Alternative hypothesis (H₁): β₁ ≠ 0** There is an association between training intensity and the odds of injury.
+# General Project Decisions
 
-### Results
-The estimated coefficient for training intensity was 0.3513, with a Wald test p-value of 0.00083.
-Since p < 0.05, we reject the null hypothesis of no association between training intensity and injury probability.
-The odds ratio was 1.4209, indicating that each one-unit increase in training intensity is associated with approximately 42.1% higher odds of injury.
-The fitted probability plot also shows an increasing estimated probability of injury as training intensity increases.
+## Decision G.1 – Research Question Selection
 
-### Decision
-We used the initial logistic regression model for this Week 4 investigation because it was appropriate for the binary injury outcome. Training intensity showed a statistically significant positive association with injury probability.
-This analysis establishes an association, not necessarily a causal relationship. Further model checking will be considered in Week 5.
+**Date:** 09/12/26
 
-### Models Discarded
-No alternative models have been fitted or discarded at this stage.
+**Contributors:** All group members
+
+**Decision:** Investigate the following three research questions:
+
+1. Which player characteristics are associated with the
+   probability of sustaining an injury during the season?
+
+2. How are match location and opponent strength associated
+   with the number of goals scored by Ashford United?
+
+3. How are match location and opponent strength associated
+   with the number of goals conceded by Ashford United?
+
+**Justification:** The three questions investigate distinct
+but complementary aspects of football performance:
+player availability, attacking performance and defensive
+performance. Each question can be investigated using the
+available datasets and statistical methods covered in
+the module.
+
+**Final decision:** Retain all three research questions.
+
+---
+
+## Decision G.2 – Allocation of Responsibilities
+
+**Date:** 09/12/26
+
+**Contributors:** All group members
+
+**Decision:** Allocate the research questions as follows:
+
+- Question 1: Ned
+- Question 2: Samira and Abel
+- Question 3: Mahi and Rohit
+
+All members will contribute to the preparation, review
+and completion of the final group report.
+
+**Justification:** This allocation allows members to
+take responsibility for specific analyses while
+collaborating on statistical interpretation and the
+final report.
+
+**Final decision:** Proceed with the agreed allocation.
+
+---
+
+## Decision G.3 – Shared Workspace and Reproducibility
+
+**Date:** 09/12/26
+
+**Contributors:** All group members
+
+**Decision:** Use GitHub as the shared workspace and
+RStudio for statistical analysis.
+
+Organise the repository into the following folders:
+
+- 01 - Data
+- 02 - Code
+- 03 - Outputs
+- 04 - Notes
+- 05 - Reports
+
+Each member will maintain their own R script, while
+analytical outputs will be organised into shared folders
+according to output type.
+
+**Justification:** This structure supports collaboration,
+version control, reproducibility and documentation of
+individual contributions.
+
+**Final decision:** Maintain one shared GitHub repository
+throughout the project.
+
+---
+
+# Question 1 – Player Injuries
+
+**Research question:** Which player characteristics are
+associated with the probability of sustaining an injury
+during the season?
+
+**Contributors:** Ned
+
+**Dataset:** league_players.csv
+
+## Decision Q1.1 – Initial Model Choice
+
+**Date:** 09/12/26
+
+**Contributors:** Ned
+
+**Decision:** Investigate binomial logistic regression
+as the initial modelling approach for player injuries.
+
+**Justification:** The response variable, injured, is
+binary, indicating whether a player sustained an injury
+during the season. Logistic regression provides an
+appropriate starting point for investigating associations
+between player characteristics and injury probability.
+
+**Potential explanatory variables:**
+
+- Age
+- Position
+- Training load
+- Previous injuries
+- BMI
+- Minutes played
+
+**Alternative models:** Alternative model specifications,
+including mixed-effects logistic regression to account
+for clustering by club, may be considered if supported
+by the analysis.
+
+**Evaluation:** Pending exploratory analysis, model
+fitting, model comparison and diagnostic assessment.
+
+**Final decision:** To be confirmed following the analysis.
+
+---
+
+# Question 2 – Goals Scored
+
+**Research question:** How are match location and opponent
+strength associated with the number of goals scored by
+Ashford United?
+
+**Contributors:** Samira and Abel
+
+**Dataset:** ashford_matches.csv
+
+## Decision Q2.1 – Initial Model Choice
+
+**Date:** 09/12/26
+
+**Contributors:** Samira and Abel
+
+**Decision:** Investigate Poisson regression as the
+initial modelling approach for goals scored.
+
+**Justification:** Goals scored is a non-negative integer
+count variable. Poisson regression provides an
+appropriate starting point for investigating its
+association with match location and opponent rank.
+
+**Response variable:**
+
+- goals_scored
+
+**Explanatory variables:**
+
+- home_away
+- opponent_rank
+
+**Alternative models:** Alternative count models will
+be considered if the diagnostic assessment indicates
+that the Poisson model is unsuitable.
+
+**Evaluation:** Pending model fitting, model comparison
+and diagnostic assessment.
+
+**Final decision:** To be confirmed following the analysis.
+
+---
+
+# Question 3 – Goals Conceded
+
+**Research question:** How are match location and opponent
+strength associated with the number of goals conceded
+by Ashford United?
+
+**Contributors:** Mahi and Rohit
+
+**Dataset:** ashford_matches.csv
+
+## Decision Q3.1 – Initial Model Choice
+
+**Date:** 09/12/26
+
+**Contributors:** Mahi and Rohit
+
+**Decision:** Investigate Poisson regression as the
+initial modelling approach for goals conceded.
+
+**Justification:** Goals conceded is a non-negative
+integer count variable. Poisson regression provides an
+appropriate starting point for investigating associations
+between defensive performance, match location and
+opponent rank.
+
+**Response variable:**
+
+- goals_conceded
+
+**Explanatory variables:**
+
+- home_away
+- opponent_rank
+
+**Alternative models:** Alternative count models will
+be considered if the diagnostic assessment indicates
+that the Poisson model is unsuitable.
+
+**Evaluation:** Pending model fitting, model comparison
+and diagnostic assessment.
+
+**Final decision:** To be confirmed following the analysis.
