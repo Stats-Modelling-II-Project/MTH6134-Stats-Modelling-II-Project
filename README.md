@@ -2,7 +2,12 @@
 ## Group Project: Midland Premier League 2023/24
 
 ### 1. Project Overview
-This repository contains the collaborative work for our MTH6134 Statistical Modelling II group project at Queen Mary University of London. Working as statistical analysts for Meridian Analytics, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season. The project involves exploratory data analysis, statistical modelling, model selection, diagnostic assessment, uncertainty quantification and interpretation of results.
+
+This repository contains the collaborative work for our MTH6134 Statistical Modelling II group project at Queen Mary University of London.
+
+Working as statistical analysts for Meridian Analytics, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
+
+The project involves exploratory data analysis, statistical modelling, model selection, diagnostic assessment, uncertainty quantification and interpretation of results.
 
 **Submission deadline:** 6 January 2027, 23:59.
 
@@ -14,7 +19,9 @@ This repository contains the collaborative work for our MTH6134 Statistical Mode
 | Q2 | How are match location and opponent strength associated with the number of goals scored by Ashford United? | Poisson regression | Samira and Abel |
 | Q3 | How are match location and opponent strength associated with the number of goals conceded by Ashford United? | Poisson regression | Mahi and Rohit |
 
-All group members will contribute to the final report, interpretation of findings, conclusions and review of the completed analyses. Final model specifications will be determined following exploratory analysis, model comparison and diagnostic assessment.
+All group members will contribute to the final report, interpretation of findings, conclusions and review of the completed analyses.
+
+Final model specifications will be determined following exploratory analysis, model comparison and diagnostic assessment.
 
 ### 3. Datasets
 
@@ -102,17 +109,12 @@ To maintain consistency across the repository:
 ### 8. Documentation and Contributions
 
 **Who-did-what**
+
 A running record of individual contributions, including dates, completed tasks and supporting evidence.
 
 **Decision-notes**
 
 A record of analytical decisions, statistical justifications, alternatives considered and conclusions reached.
-
-**Meeting-minutes**
-
-A record of group discussions, agreed responsibilities, progress and deadlines.
-
-All members are responsible for keeping the relevant documentation up to date throughout the project.
 
 ### 9. Final Submission
 
@@ -128,11 +130,3 @@ Each member will also independently complete an individual report consisting of:
 - Individual statistical analysis: 500 words, one figure or table and an R code appendix.
 - Reflection on feedback: 100 words.
 - Reflection on AI use: 100 words.
-
-### 10. Academic Integrity
-
-This repository is intended for authorised group collaboration within MTH6134.
-
-The group report will be produced collaboratively, while individual analyses and reports must be completed independently.
-
-AI use is permitted and encouraged under the QMUL Green AI Traffic Light classification. All members remain responsible for verifying statistical results, understanding their code and critically evaluating their use of AI.
