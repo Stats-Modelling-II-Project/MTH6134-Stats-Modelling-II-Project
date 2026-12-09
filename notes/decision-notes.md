@@ -9,7 +9,6 @@ alternatives considered and supporting evidence.
 The document will be updated as the analysis progresses.
 
 ---
-
 # General Project Decisions
 
 ## Decision 1.1 – Research Question Selection
@@ -39,7 +38,6 @@ the module.
 **Final decision:** Retain all three research questions.
 
 ---
-
 ## Decision 1.2 – Allocation of Responsibilities
 
 **Date:** 09/12/26
@@ -63,7 +61,6 @@ final report.
 **Final decision:** Proceed with the agreed allocation.
 
 ---
-
 ## Decision 1.3 – Shared Workspace and Reproducibility
 
 **Date:** 09/12/26
@@ -93,7 +90,6 @@ individual contributions.
 throughout the project.
 
 ---
-
 # Question 1 – Player Injuries
 
 **Research question:** Which player characteristics are
@@ -104,6 +100,7 @@ during the season?
 
 **Dataset:** league_players.csv
 
+---
 ## Decision 2 – Q1: Initial Model Choice
 
 **Date:** 09/12/26
@@ -139,7 +136,6 @@ fitting, model comparison and diagnostic assessment.
 **Final decision:** To be confirmed following the analysis.
 
 ---
-
 # Question 2 – Goals Scored
 
 **Research question:** How are match location and opponent
@@ -150,6 +146,7 @@ Ashford United?
 
 **Dataset:** ashford_matches.csv
 
+---
 ## Decision 3.1 – Q2: Initial Model Choice
 
 **Date:** 09/12/26
@@ -270,7 +267,7 @@ Assess overdispersion and the influence of the
 eight-goal observation after model fitting.
 
 ---
-## Decision 3.4 – Q2:Exploratory Visualisations
+## Decision 3.4 – Q2: Exploratory Visualisations
 
 **Date:** 09/12/2026
 
@@ -401,6 +398,7 @@ by Ashford United?
 
 **Dataset:** ashford_matches.csv
 
+---
 ## Decision 4 – Q3: Initial Model Choice
 
 **Date:** 09/12/26
@@ -433,3 +431,5 @@ that the Poisson model is unsuitable.
 and diagnostic assessment.
 
 **Final decision:** To be confirmed following the analysis.
+
+---
