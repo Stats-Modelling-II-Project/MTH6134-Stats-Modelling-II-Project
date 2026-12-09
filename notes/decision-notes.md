@@ -240,10 +240,21 @@ of dispersion. Use Spearman correlation to examine
 the monotonic association between opponent rank and
 goals scored.
 
-**Evaluation:** Descriptive results will be reviewed
-alongside exploratory visualisations. Formal assessment
-of overdispersion will be conducted after fitting the
-Poisson regression models.
+**Evaluation:** Across 46 matches, Ashford United scored
+an average of 1.304 goals per match, with a variance
+of 1.994, suggesting potential overdispersion.
+
+The average number of goals scored at home (1.739)
+was twice that scored away (0.870), indicating a
+potential home advantage.
+
+Spearman correlation between opponent rank and goals
+scored was 0.289, suggesting a weak positive
+monotonic association.
+
+One unusual observation of eight goals scored was
+identified. This observation will be retained at
+this stage and investigated during model diagnostics.
 
 **Supporting evidence:**
 
@@ -252,9 +263,11 @@ Poisson regression models.
 - Q2_goal_frequency.csv
 - Q2_opponent_rank_summary.csv
 
-**Final decision:** Use these descriptive summaries
-to inform subsequent exploratory analysis and model
-development.
+**Final decision:** Proceed with exploratory
+visualisations and retain both match location and
+opponent rank as candidate explanatory variables.
+Assess overdispersion and the influence of the
+eight-goal observation after model fitting.
 
 ---
 
