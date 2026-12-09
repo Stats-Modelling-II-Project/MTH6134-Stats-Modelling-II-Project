@@ -1,4 +1,4 @@
-# MTH6134 Group Project – Decision Notes
+# Decision Notes
 
 ## Purpose
 
@@ -9,7 +9,6 @@ alternatives considered and supporting evidence.
 The document will be updated as the analysis progresses.
 
 ---
-
 # General Project Decisions
 
 ## Decision 1.1 – Research Question Selection
@@ -39,7 +38,6 @@ the module.
 **Final decision:** Retain all three research questions.
 
 ---
-
 ## Decision 1.2 – Allocation of Responsibilities
 
 **Date:** 09/12/26
@@ -63,7 +61,6 @@ final report.
 **Final decision:** Proceed with the agreed allocation.
 
 ---
-
 ## Decision 1.3 – Shared Workspace and Reproducibility
 
 **Date:** 09/12/26
@@ -93,7 +90,6 @@ individual contributions.
 throughout the project.
 
 ---
-
 # Question 1 – Player Injuries
 
 **Research question:** Which player characteristics are
@@ -104,6 +100,7 @@ during the season?
 
 **Dataset:** league_players.csv
 
+---
 ## Decision 2 – Q1: Initial Model Choice
 
 **Date:** 09/12/26
@@ -139,7 +136,6 @@ fitting, model comparison and diagnostic assessment.
 **Final decision:** To be confirmed following the analysis.
 
 ---
-
 # Question 2 – Goals Scored
 
 **Research question:** How are match location and opponent
@@ -150,6 +146,7 @@ Ashford United?
 
 **Dataset:** ashford_matches.csv
 
+---
 ## Decision 3.1 – Q2: Initial Model Choice
 
 **Date:** 09/12/26
@@ -270,7 +267,7 @@ Assess overdispersion and the influence of the
 eight-goal observation after model fitting.
 
 ---
-## Decision 3.4 – Q2:Exploratory Visualisations
+## Decision 3.4 – Q2: Exploratory Visualisations
 
 **Date:** 09/12/2026
 
@@ -337,6 +334,89 @@ specifications will be informed by the exploratory
 findings.
 
 ---
+## Decision 3.5 – Q3: Candidate Model Specifications
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Fit five candidate Poisson regression
+models using a log link function.
+
+- M0: Intercept-only model.
+- M1: Match location only.
+- M2: Opponent rank only.
+- M3: Match location and opponent rank.
+- M4: Match location, opponent rank and their
+  interaction.
+
+**Justification:** The response variable consists of
+non-negative integer counts. A Poisson regression
+model provides an appropriate initial modelling
+framework.
+
+The intercept-only model provides a baseline, while
+the single-predictor models allow investigation of
+each explanatory variable separately.
+
+The additive model allows both explanatory variables
+to be considered simultaneously.
+
+The interaction model was motivated by exploratory
+visualisations suggesting that the association
+between opponent rank and goals scored may differ
+between home and away matches.
+
+**Alternatives considered:** Negative binomial and
+quasi-Poisson regression may be considered if
+subsequent diagnostics indicate overdispersion.
+Alternative functional forms for opponent rank may
+also be investigated if required.
+
+**Evaluation:** All five candidate Poisson regression
+models were fitted using 46 match observations.
+
+The additive model (M3) achieved the lowest AIC
+(133.43), compared with 144.49 for M0, 139.70 for M1,
+138.23 for M2 and 135.07 for M4.
+
+In M3, match location and opponent rank were both
+statistically significant under the initial Poisson
+assumptions, with p-values of 0.01137 and 0.00507,
+respectively.
+
+Holding opponent rank constant, expected goals
+scored at home were approximately twice those
+scored away.
+
+Holding match location constant, a one-position
+increase in opponent rank was associated with
+approximately 5.59% higher expected goals.
+
+The interaction term in M4 was not statistically
+significant (p = 0.547). Including the interaction
+also increased AIC relative to M3.
+
+The residual deviance-to-degrees-of-freedom ratio
+for M3 was approximately 1.158, suggesting that
+including both explanatory variables may explain
+some of the excess variation.
+
+**Supporting evidence:**
+
+- Q2_Samira_goals_scored.R
+- Q2_candidate_model_coefficients.csv
+
+**Final decision:** Retain M3 as the preferred
+preliminary candidate. Conduct formal model
+comparison using likelihood ratio tests and AIC
+before proceeding to diagnostic assessment.
+
+Final model selection remains subject to dispersion
+assessment, residual diagnostics and sensitivity
+analysis of the eight-goal observation.
+
+---
 # Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent
@@ -347,6 +427,7 @@ by Ashford United?
 
 **Dataset:** ashford_matches.csv
 
+---
 ## Decision 4 – Q3: Initial Model Choice
 
 **Date:** 09/12/26
@@ -379,3 +460,5 @@ that the Poisson model is unsuitable.
 and diagnostic assessment.
 
 **Final decision:** To be confirmed following the analysis.
+
+---

@@ -1,4 +1,4 @@
-# Group Project – Contribution Record
+# Contribution Record
 
 ## Purpose
 
@@ -15,6 +15,7 @@ record whenever they complete a meaningful task.
 | 09/12/2026 | Samira | Q2 | Prepared the Q2 dataset, checked variable validity, coded match location as a categorical factor with Away as the reference category, and retained opponent rank as a numerical predictor. | `Q2_Samira_goals_scored.R`, `decision-notes.md` (5.2) |
 | 09/12/2026 | Samira | Q2 | Produced overall descriptive statistics for goals scored, compared home and away scoring performance, examined goal frequencies and investigated the preliminary association between opponent rank and goals scored using Spearman correlation. | `Q2_Samira_goals_scored.R` and four Q2 CSV tables in Descriptive Statistics |
 | 09/12/2026 | Samira | Q2 | Produced four exploratory visualisations examining the distribution of goals scored, home and away scoring performance, opponent rank and the combined association between match location and opponent rank. Investigated the unusual eight-goal observation. | `Q2_Samira_goals_scored.R` and four Q2 PNG files in Exploratory Graphs |
+| 09/12/2026 | Samira | Q2 | Specified and fitted five candidate Poisson regression models, including intercept-only, single-predictor, additive and interaction models. Checked model convergence and sample sizes and extracted preliminary coefficient estimates. | `Q2_Samira_goals_scored.R`, `Q2_candidate_model_coefficients.csv` |
 
 
 ## Instructions
