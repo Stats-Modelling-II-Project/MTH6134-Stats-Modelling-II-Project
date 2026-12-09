@@ -961,3 +961,40 @@ ggsave(
 
 print(interpretation_table)
 print(selected_predictions)
+
+
+# 9. FINAL CHECKS AND HANDOVER
+# ----------------------------------------------------------
+
+# 9.1 Confirm candidate models converged
+
+convergence_check <- sapply(
+  candidate_models,
+  function(m) m$converged
+)
+
+print(convergence_check)
+
+# 9.2 Confirm all models used the same observations
+
+observation_check <- sapply(
+  candidate_models,
+  nobs
+)
+
+print(observation_check)
+
+# 9.3 Confirm preliminary model selection
+
+print(formula(preferred_model))
+print(AIC(preferred_model))
+print(BIC(preferred_model))
+
+# 9.4 Confirm reference category
+
+print(levels(q2_data$home_away))
+
+# 9.5 Record software and package versions
+
+sessionInfo()
+
