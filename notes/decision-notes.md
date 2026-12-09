@@ -334,7 +334,7 @@ specifications will be informed by the exploratory
 findings.
 
 ---
-## Decision 3.5 – Q3: Candidate Model Specifications
+## Decision 3.5 – Q2: Candidate Model Specifications
 
 **Date:** 09/12/2026
 
@@ -414,6 +414,78 @@ before proceeding to diagnostic assessment.
 
 Final model selection remains subject to dispersion
 assessment, residual diagnostics and sensitivity
+analysis of the eight-goal observation.
+
+---
+## Decision Q3.6 – Q2: Model Comparison and Preliminary Selection
+
+**Date:** 09/12/2026
+
+**Contributors:** Samira
+
+**Decision:** Compare the five candidate Poisson
+regression models using AIC, BIC and likelihood
+ratio tests between nested models.
+
+**Justification:** AIC and BIC assess the balance
+between model fit and complexity. Likelihood ratio
+tests assess whether additional explanatory terms
+provide a statistically significant improvement
+in model fit under the assumed Poisson framework.
+
+Using these criteria together supports a more
+transparent and statistically justified model
+selection process.
+
+**Alternatives considered:**
+
+- Intercept-only model (M0).
+- Match location model (M1).
+- Opponent rank model (M2).
+- Additive model (M3).
+- Interaction model (M4).
+
+**Evaluation:** The additive Poisson regression model
+(M3) achieved the lowest AIC (133.4326) and BIC
+(138.9186) among the five candidate models.
+
+Likelihood ratio tests demonstrated that adding
+opponent rank to the location-only model significantly
+improved model fit (p = 0.00405).
+
+Similarly, adding match location to the opponent
+rank-only model significantly improved model fit
+(p = 0.00914).
+
+The additive model also significantly improved fit
+relative to the intercept-only model
+(p = 0.000537).
+
+Although the interaction model (M4) had a Delta AIC
+of 1.639, indicating relatively similar support
+under AIC, it had a higher BIC and the likelihood
+ratio test provided insufficient evidence that
+including the interaction improved model fit
+(p = 0.54793).
+
+These findings support retaining both explanatory
+variables without an interaction under the initial
+Poisson modelling assumptions.
+
+**Supporting evidence:**
+
+- Q2_model_comparison.csv
+- Q2_likelihood_ratio_tests.csv
+- Q2_model_AIC_comparison.png
+
+**Final decision:** Select the additive Poisson
+regression model (M3) as the preferred preliminary
+model because it achieves the lowest AIC and BIC,
+retains both relevant explanatory variables and
+avoids unnecessary model complexity.
+
+Final model selection remains subject to diagnostic
+assessment, dispersion checks and sensitivity
 analysis of the eight-goal observation.
 
 ---
