@@ -1,11 +1,21 @@
-# Who Did What
+# Group Project – Contribution Record
 
-Member	  Task completed	                                  Evidence
-Samira	Imported and checked match dataset	                R script
-Samira	Calculated descriptive statistics	                  Summary outputs
-Samira	Investigated home and away scoring patterns	        Boxplot
-Samira	Explored opponent rank and goals scored	            Scatterplot
-Samira	Fitted four candidate Poisson models	              R script
-Samira	Compared candidate models	                          AIC and LRT outputs
-Samira	Assessed model fit	                                Diagnostic plots
-Samira	Interpreted results and confidence intervals	      Report draft
+## Purpose
+
+This document records individual contributions throughout
+the MTH6134 group project. All members should update this
+record whenever they complete a meaningful task.
+
+## Contribution Log
+
+| Date | Member | Question | Task completed | Evidence / file |
+|---|---|---|---|---|
+| | | | | |
+
+## Instructions
+
+- Record completed tasks rather than planned tasks.
+- Include the relevant research question.
+- Provide the filename or link to supporting evidence.
+- Add entries throughout the project.
+- Record joint contributions where applicable.
