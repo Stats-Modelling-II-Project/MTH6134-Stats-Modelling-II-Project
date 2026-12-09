@@ -372,6 +372,6 @@ ggsave(
 )
 
 # 5.5 Investigate unusually high scoring observation
-# Interpretation of explantory graphs
+
 matches[matches$goals_scored == 8, ]
 
