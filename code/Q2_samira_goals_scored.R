@@ -375,3 +375,143 @@ ggsave(
 
 matches[matches$goals_scored == 8, ]
 
+
+# 6. INITIAL POISSON REGRESSION MODELS
+# ----------------------------------------------------------
+
+# 6.1 Model 0: Intercept-only model
+
+m0 <- glm(
+  goals_scored ~ 1,
+  family = poisson(link = "log"),
+  data = q2_data
+)
+
+summary(m0)
+
+# Estimated mean goals scored
+exp(coef(m0))
+
+# 6.2 Model 1: Match location
+
+m1 <- glm(
+  goals_scored ~ home_away,
+  family = poisson(link = "log"),
+  data = q2_data
+)
+
+summary(m1)
+
+# Exponentiated coefficients
+exp(coef(m1))
+
+# 6.3 Model 2: Opponent rank
+
+m2 <- glm(
+  goals_scored ~ opponent_rank,
+  family = poisson(link = "log"),
+  data = q2_data
+)
+
+summary(m2)
+
+# Exponentiated coefficients
+exp(coef(m2))
+
+# 6.4 Model 3: Additive model
+
+m3 <- glm(
+  goals_scored ~ home_away + opponent_rank,
+  family = poisson(link = "log"),
+  data = q2_data
+)
+
+summary(m3)
+
+# Exponentiated coefficients
+exp(coef(m3))
+
+# 6.5 Model 4: Interaction model
+
+m4 <- glm(
+  goals_scored ~ home_away * opponent_rank,
+  family = poisson(link = "log"),
+  data = q2_data
+)
+
+summary(m4)
+
+# Exponentiated coefficients
+exp(coef(m4))
+
+# 6.6 Check candidate model fitting
+
+candidate_models <- list(
+  M0 = m0,
+  M1 = m1,
+  M2 = m2,
+  M3 = m3,
+  M4 = m4
+)
+
+# Check whether all models converged
+sapply(candidate_models, function(model) {
+  model$converged
+})
+
+# Check the number of observations used
+sapply(candidate_models, nobs)
+
+# Check the number of estimated parameters
+sapply(candidate_models, function(model) {
+  length(coef(model))
+})
+
+# 6.7 Extract candidate model coefficients
+
+model_coefficients <- do.call(
+  rbind,
+  lapply(names(candidate_models), function(model_name) {
+    
+    model <- candidate_models[[model_name]]
+    coefficients <- coef(summary(model))
+    
+    data.frame(
+      Model = model_name,
+      Term = rownames(coefficients),
+      Estimate = coefficients[, 1],
+      Standard_Error = coefficients[, 2],
+      Z_Value = coefficients[, 3],
+      P_Value = coefficients[, 4],
+      Exp_Coefficient = exp(coefficients[, 1]),
+      row.names = NULL
+    )
+  })
+)
+
+# Display coefficient table
+print(model_coefficients)
+
+# Define output folder
+model_folder <- "outputs/model comparisons"
+
+dir.create(
+  model_folder,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# Save coefficient table
+write.csv(
+  model_coefficients,
+  file.path(model_folder,
+            "Q2_candidate_model_coefficients.csv"),
+  row.names = FALSE
+)
+
+# Interpret the figures for each model
+summary(m0)
+summary(m1)
+summary(m2)
+summary(m3)
+summary(m4)
