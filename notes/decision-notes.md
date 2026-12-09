@@ -373,19 +373,48 @@ subsequent diagnostics indicate overdispersion.
 Alternative functional forms for opponent rank may
 also be investigated if required.
 
-**Evaluation:** Pending formal model comparison
-using AIC and likelihood ratio tests, followed by
-diagnostic assessment.
+**Evaluation:** All five candidate Poisson regression
+models were fitted using 46 match observations.
+
+The additive model (M3) achieved the lowest AIC
+(133.43), compared with 144.49 for M0, 139.70 for M1,
+138.23 for M2 and 135.07 for M4.
+
+In M3, match location and opponent rank were both
+statistically significant under the initial Poisson
+assumptions, with p-values of 0.01137 and 0.00507,
+respectively.
+
+Holding opponent rank constant, expected goals
+scored at home were approximately twice those
+scored away.
+
+Holding match location constant, a one-position
+increase in opponent rank was associated with
+approximately 5.59% higher expected goals.
+
+The interaction term in M4 was not statistically
+significant (p = 0.547). Including the interaction
+also increased AIC relative to M3.
+
+The residual deviance-to-degrees-of-freedom ratio
+for M3 was approximately 1.158, suggesting that
+including both explanatory variables may explain
+some of the excess variation.
 
 **Supporting evidence:**
 
 - Q2_Samira_goals_scored.R
 - Q2_candidate_model_coefficients.csv
 
-**Final decision:** Retain all five candidate models
-for formal comparison. The final model will be
-selected following model comparison, diagnostic
-assessment and sensitivity analysis.
+**Final decision:** Retain M3 as the preferred
+preliminary candidate. Conduct formal model
+comparison using likelihood ratio tests and AIC
+before proceeding to diagnostic assessment.
+
+Final model selection remains subject to dispersion
+assessment, residual diagnostics and sensitivity
+analysis of the eight-goal observation.
 
 ---
 # Question 3 – Goals Conceded
