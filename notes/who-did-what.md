@@ -1,4 +1,4 @@
-# Group Project – Contribution Record
+# Contribution Record
 
 ## Purpose
 
