@@ -708,3 +708,256 @@ print(model_comparison)
 print(lrt_table)
 print(best_aic_model)
 print(best_bic_model)
+
+
+# 8. PRELIMINARY MODEL INTERPRETATION
+# ----------------------------------------------------------
+
+# 8.1 Extract coefficients and confidence intervals
+
+coef_summary <- coef(summary(preferred_model))
+
+coef_ci <- confint.default(
+  preferred_model,
+  level = 0.95
+)
+
+interpretation_table <- data.frame(
+  Term = rownames(coef_summary),
+  Estimate = coef_summary[, 1],
+  Standard_Error = coef_summary[, 2],
+  P_Value = coef_summary[, 4],
+  Goal_Ratio = exp(coef_summary[, 1]),
+  Lower_95_CI = exp(coef_ci[, 1]),
+  Upper_95_CI = exp(coef_ci[, 2]),
+  Percentage_Change =
+    (exp(coef_summary[, 1]) - 1) * 100,
+  row.names = NULL
+)
+
+# Remove intercept from interpretation table
+interpretation_table <- interpretation_table[
+  interpretation_table$Term != "(Intercept)", ]
+
+print(interpretation_table)
+
+# 8.2 Visualise estimated goal ratios
+
+interpretation_table$Variable <- c(
+  "Home vs Away",
+  "Opponent rank (per position)"
+)
+
+p6 <- ggplot(
+  interpretation_table,
+  aes(x = Variable, y = Goal_Ratio)
+) +
+  geom_hline(
+    yintercept = 1,
+    linetype = "dashed",
+    colour = "grey40"
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = Lower_95_CI,
+      ymax = Upper_95_CI
+    ),
+    width = 0.15,
+    colour = "steelblue"
+  ) +
+  geom_point(
+    size = 3.5,
+    colour = "steelblue"
+  ) +
+  scale_y_log10() +
+  coord_flip() +
+  labs(
+    title = "Estimated Associations with Goals Scored",
+    subtitle = "Preliminary additive Poisson model",
+    x = NULL,
+    y = "Expected goal ratio (95% CI)"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(p6)
+
+# 8.3 Generate model-based predictions
+
+prediction_data <- expand.grid(
+  opponent_rank = 1:24,
+  home_away = factor(
+    c("Away", "Home"),
+    levels = levels(q2_data$home_away)
+  )
+)
+
+# Obtain predictions on the log scale
+predictions <- predict(
+  preferred_model,
+  newdata = prediction_data,
+  type = "link",
+  se.fit = TRUE
+)
+
+# Transform predictions to the response scale
+prediction_data$Expected_Goals <-
+  exp(predictions$fit)
+
+prediction_data$Lower_95_CI <-
+  exp(predictions$fit -
+        1.96 * predictions$se.fit)
+
+prediction_data$Upper_95_CI <-
+  exp(predictions$fit +
+        1.96 * predictions$se.fit)
+
+print(prediction_data)
+
+# 8.4 Predictions at selected opponent ranks
+
+selected_predictions <- subset(
+  prediction_data,
+  opponent_rank %in% c(1, 6, 12, 18, 24)
+)
+
+selected_predictions <- selected_predictions[
+  order(
+    selected_predictions$opponent_rank,
+    selected_predictions$home_away
+  ), ]
+
+print(selected_predictions)
+
+# 8.5 Plot predicted goals with confidence intervals
+
+p7 <- ggplot(
+  prediction_data,
+  aes(
+    x = opponent_rank,
+    y = Expected_Goals,
+    colour = home_away,
+    fill = home_away
+  )
+) +
+  geom_ribbon(
+    aes(
+      ymin = Lower_95_CI,
+      ymax = Upper_95_CI
+    ),
+    alpha = 0.15,
+    colour = NA
+  ) +
+  geom_line(linewidth = 1.1) +
+  geom_point(
+    data = q2_data,
+    aes(
+      x = opponent_rank,
+      y = goals_scored,
+      colour = home_away
+    ),
+    inherit.aes = FALSE,
+    position = position_jitter(
+      width = 0.15,
+      height = 0,
+      seed = 6134
+    ),
+    alpha = 0.45,
+    size = 2
+  ) +
+  scale_colour_manual(
+    values = c(
+      "Away" = "darkorange",
+      "Home" = "steelblue"
+    )
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Away" = "darkorange",
+      "Home" = "steelblue"
+    )
+  ) +
+  scale_x_continuous(
+    breaks = c(1, 6, 12, 18, 24)
+  ) +
+  labs(
+    title = "Predicted Goals by Opponent Rank and Location",
+    subtitle = "Additive Poisson model with 95% confidence intervals",
+    x = "Opponent rank (higher = weaker opponent)",
+    y = "Goals scored per match",
+    colour = "Match location",
+    fill = "Match location"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+
+print(p7)
+
+# 8.6 Save preliminary interpretation outputs
+
+final_folder <-
+  "outputs/final figures and tables"
+
+dir.create(
+  final_folder,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# Save coefficient interpretation table
+write.csv(
+  interpretation_table,
+  file.path(
+    final_folder,
+    "Q2_preliminary_coefficient_interpretation.csv"
+  ),
+  row.names = FALSE
+)
+
+# Save all model predictions
+write.csv(
+  prediction_data,
+  file.path(
+    final_folder,
+    "Q2_preliminary_model_predictions.csv"
+  ),
+  row.names = FALSE
+)
+
+# Save selected predictions
+write.csv(
+  selected_predictions,
+  file.path(
+    final_folder,
+    "Q2_preliminary_selected_predictions.csv"
+  ),
+  row.names = FALSE
+)
+
+# Save coefficient plot
+ggsave(
+  file.path(
+    final_folder,
+    "Q2_preliminary_coefficient_plot.png"
+  ),
+  plot = p6,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+# Save model prediction plot
+ggsave(
+  file.path(
+    final_folder,
+    "Q2_preliminary_prediction_plot.png"
+  ),
+  plot = p7,
+  width = 8,
+  height = 5,
+  dpi = 300
+)
+
+# Checking results
+
+print(interpretation_table)
+print(selected_predictions)
