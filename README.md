@@ -107,11 +107,11 @@ To maintain consistency across the repository:
 
 ### 8. Documentation and Contributions
 
-**Who-did-what**
+**Who_did_what**
 
 A running record of individual contributions, including dates, completed tasks and supporting evidence.
 
-**Decision-notes**
+**Decision_notes**
 
 A record of analytical decisions, statistical justifications, alternatives considered and conclusions reached.
 
