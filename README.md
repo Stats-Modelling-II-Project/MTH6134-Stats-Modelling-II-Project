@@ -5,7 +5,7 @@
 
 This repository contains the collaborative work for our MTH6134 Statistical Modelling II group project at Queen Mary University of London.
 
-Working as statistical analysts for Meridian Analytics, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
+Following the bried, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
 
 The project involves exploratory data analysis, statistical modelling, model selection, diagnostic assessment, uncertainty quantification and interpretation of results.
 
@@ -32,7 +32,7 @@ Final model specifications will be determined following exploratory analysis, mo
 
 All data are simulated, and the league, clubs and players are fictional.
 
-The additional dataset, `ashford_matches_individual.csv`, is reserved for independently completed individual analyses.
+The additional dataset, `ashford_matches_individual.csv`, is for the independently completed individual analyses.
 
 ### 4. Repository Structure
 
@@ -55,8 +55,8 @@ The additional dataset, `ashford_matches_individual.csv`, is reserved for indepe
 - 05 - Final Figures and Tables
 
 **04 - Notes**
-- `who-did-what.md`
-- `decision-notes.md`
+- `who_did_what.md`
+- `decision_notes.md`
 
 **05 - Reports**
 - Group Report
