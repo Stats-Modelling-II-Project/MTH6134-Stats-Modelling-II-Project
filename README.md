@@ -5,7 +5,7 @@
 
 This repository contains the collaborative work for our MTH6134 Statistical Modelling II group project at Queen Mary University of London.
 
-Following the bried, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
+Following the brief, our objective is to investigate player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
 
 The project involves exploratory data analysis, statistical modelling, model selection, diagnostic assessment, uncertainty quantification and interpretation of results.
 
@@ -15,7 +15,7 @@ The project involves exploratory data analysis, statistical modelling, model sel
 
 | Question | Research Question | Initial Statistical Method | Group Members |
 |---|---|---|---|
-| Q1 | Which player characteristics are associated with the probability of sustaining an injury during the season? | Binomial logistic regression | Ned |
+| Q1 | Which player characteristics are associated with the probability of sustaining an injury during the season? | Binomial logistic regression | Neda |
 | Q2 | How are match location and opponent strength associated with the number of goals scored by Ashford United? | Poisson regression | Samira and Abel |
 | Q3 | How are match location and opponent strength associated with the number of goals conceded by Ashford United? | Poisson regression | Mahi and Rohit |
 
@@ -40,7 +40,7 @@ The additional dataset, `ashford_matches_individual.csv`, is for the independent
 - Original group datasets.
 
 **02 - Code**
-- `Q1_Ned_injuries.R`
+- `Q1_Neda_injuries.R`
 - `Q2_Samira_goals_scored.R`
 - `Q2_Abel_goals_scored.R`
 - `Q3_Mahi_goals_conceded.R`
