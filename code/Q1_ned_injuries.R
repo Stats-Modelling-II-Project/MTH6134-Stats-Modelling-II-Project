@@ -84,3 +84,110 @@ grouped_stats <- rbind(
 )
 
 write.csv(grouped_stats, "outputs/descriptive statistics/Q1_grouped_statistics.csv", row.names = FALSE)
+
+
+
+
+# 4a Model Selection
+model_full <- glm(injured ~ age + position + training_load +
+                    prev_injuries + bmi + minutes_played,
+                  data = players, family = binomial)   # fit the initial full model
+
+summary(model_full)   # initial model estimates
+
+drop1(model_full, test = "Chisq")  # perform likelihood ratio tests
+
+
+model_reduced1 <- update(model_full, . ~ . - minutes_played) # remove minutes played
+
+drop1(model_reduced1, test = "Chisq") # reassess remaining terms
+
+model_reduced2 <- update(model_reduced1, . ~ . - bmi) # remove BMI
+
+drop1(model_reduced2, test = "Chisq") # reassess remaining terms
+
+model_reduced3 <- update(model_reduced2, . ~ . - position) # remove playing position
+
+drop1(model_reduced3, test = "Chisq") # check remaining terms are significant
+
+
+# Check whether including club as a random effect improves the model
+# Install lme4 if not already installed: install.packages("lme4")
+library(lme4)
+
+model_mixed <- glmer(injured ~ age + training_load +
+                       prev_injuries + (1 | team),
+                     data = players, family = binomial) # random intercept for club
+
+summary(model_mixed) # examine mixed model
+
+AIC(model_reduced3, model_mixed) # compare AIC
+BIC(model_reduced3, model_mixed) # compare BIC
+
+
+
+# Export likelihood ratio test results
+lrt_results <- rbind(
+  cbind(Model = "Full",
+        drop1(model_full, test = "Chisq")),
+  cbind(Model = "Reduced 1",
+        drop1(model_reduced1, test = "Chisq")),
+  cbind(Model = "Reduced 2",
+        drop1(model_reduced2, test = "Chisq")),
+  cbind(Model = "Reduced 3",
+        drop1(model_reduced3, test = "Chisq"))
+)
+
+# Clean variable names and column headings CSV1 4a
+lrt_results$Variable <- sub("[0-9]+$", "", rownames(lrt_results))
+
+lrt_results <- lrt_results[, c("Model", "Variable",
+                               "Df", "Deviance", "AIC",
+                               "LRT", "Pr(>Chi)")]
+
+names(lrt_results)[7] <- "P_value"
+
+write.csv(lrt_results,
+          "outputs/model comparisons/Q1_likelihood_ratio_tests.csv",
+          row.names = FALSE)
+
+# Export model comparison results CSV2 4a
+model_comparison <- data.frame(
+  Model = c("Reduced logistic", "Mixed-effects logistic"),
+  AIC = c(AIC(model_reduced3), AIC(model_mixed)),
+  BIC = c(BIC(model_reduced3), BIC(model_mixed))
+)
+
+write.csv(model_comparison,
+          "outputs/model comparisons/Q1_AIC_BIC.csv",
+          row.names = FALSE)
+
+
+# Export coefficient estimates for all candidate models
+model_coefficients <- rbind(
+  cbind(Model = "Full",
+        as.data.frame(coef(summary(model_full)))),
+  cbind(Model = "Reduced 1",
+        as.data.frame(coef(summary(model_reduced1)))),
+  cbind(Model = "Reduced 2",
+        as.data.frame(coef(summary(model_reduced2)))),
+  cbind(Model = "Reduced 3",
+        as.data.frame(coef(summary(model_reduced3)))),
+  cbind(Model = "Mixed-effects",
+        as.data.frame(coef(summary(model_mixed))))
+)
+
+# Clean term names and column headings
+model_coefficients$Term <- sub("[0-9]+$", "",
+                               rownames(model_coefficients))
+
+model_coefficients <- model_coefficients[, c(1, 6, 2:5)]
+
+names(model_coefficients) <- c(
+  "Model", "Term", "Estimate",
+  "Std_error", "Z_value", "P_value"
+)
+
+write.csv(model_coefficients,
+          "outputs/model comparisons/Q1_candidate_model_coefficients.csv",
+          row.names = FALSE)
