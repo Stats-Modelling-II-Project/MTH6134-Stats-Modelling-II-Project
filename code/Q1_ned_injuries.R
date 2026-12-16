@@ -19,12 +19,18 @@ aggregate(age ~ injured, data = players, mean)                  # Mean age by in
 aggregate(injured * 100 ~ training_load, data = players, mean)  # Injury prevalence by training load (%)
 aggregate(injured * 100 ~ team, data = players, mean)           # Injury prevalence by club (%)
 
+# Save Figure 1
+png("outputs/exploratory graphs/Q1_previous_injuries.png",
+    width = 1200, height = 800, res = 150, bg = "white")
+
 barplot(previous_rates[,2],
         names.arg = previous_rates[,1],
         xlab = "Number of previous injuries",
         ylab = "Injury prevalence (%)",
         ylim = c(0,50),
-        col = "lightblue")                # Figure 1: Injury prevalence by previous injuries
+        col = "lightblue")
+
+dev.off()                # Figure 1: Injury prevalence by previous injuries
 
 
 
