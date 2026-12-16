@@ -191,3 +191,71 @@ names(model_coefficients) <- c(
 write.csv(model_coefficients,
           "outputs/model comparisons/Q1_candidate_model_coefficients.csv",
           row.names = FALSE)
+
+
+# 4b Goodness of fit and diagnostics
+
+res <- rstandard(model_reduced3) # standardised deviance residuals
+pred <- fitted(model_reduced3) # predicted injury probabilities
+
+# Save Figure 2: residual plot
+png("outputs/diagnostic plots/Q1_deviance_residuals.png",
+    width = 1200, height = 800, res = 150, bg = "white")
+
+plot(pred, res,
+     xlab = "Fitted injury probabilities",
+     ylab = "Standardised deviance residuals")
+
+abline(h = 0, col = "red")
+
+dev.off()
+
+leverage <- hatvalues(model_reduced3) # calculate leverage
+summary(leverage)
+
+cook <- cooks.distance(model_reduced3) # calculate Cook's distance
+max(cook) # maximum Cook's distance
+
+# Save Figure 3: Cook's distance plot
+png("outputs/diagnostic plots/Q1_cooks_distance.png",
+    width = 1200, height = 800, res = 150, bg = "white")
+
+plot(cook, type = "h",
+     xlab = "Observation number",
+     ylab = "Cook's distance")
+
+dev.off()
+
+# Group players by predicted injury probabilities
+groups <- cut(pred,
+              breaks = unique(quantile(pred, probs = seq(0, 1, 0.1))),
+              include.lowest = TRUE)
+
+# Compare observed and predicted injury proportions
+goodness_of_fit <- aggregate(
+  cbind(observed = players$injured, predicted = pred),
+  by = list(group = groups), FUN = mean
+)
+
+print(goodness_of_fit)
+
+# Export diagnostic statistics CSV1 4b
+diagnostic_stats <- data.frame(
+  Statistic = c("Minimum leverage",
+                "First quartile leverage",
+                "Median leverage",
+                "Mean leverage",
+                "Third quartile leverage",
+                "Maximum leverage",
+                "Maximum Cook's distance"),
+  Value = c(as.numeric(summary(leverage)), max(cook))
+)
+
+write.csv(diagnostic_stats,
+          "outputs/diagnostic plots/Q1_diagnostic_statistics.csv",
+          row.names = FALSE)
+
+# Export goodness of fit results CSV2 4b
+write.csv(goodness_of_fit,
+          "outputs/diagnostic plots/Q1_goodness_of_fit.csv",
+          row.names = FALSE)
