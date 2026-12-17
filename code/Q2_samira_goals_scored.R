@@ -6,12 +6,10 @@
 
 
 # 1. DATA IMPORT
-# ----------------------------------------------------------
 matches <- read.csv("data/ashford_matches.csv")
 
 
 # 2. INITIAL DATA INSPECTION
-# ----------------------------------------------------------
 # View the first six observations
 head(matches)
 # Check the dimensions of the dataset
@@ -33,7 +31,6 @@ range(matches$opponent_rank)
 
 
 # 3. DATA PREPARATION
-# ----------------------------------------------------------
 # Select variables relevant to Question 2
 q2_data <- matches[, c("goals_scored",
                        "home_away",
@@ -75,7 +72,6 @@ dim(q2_data)
 
 
 # 4. DESCRIPTIVE STATISTICS
-# ----------------------------------------------------------
 # 4.1 Overall goals scored statistics
 overall_stats <- data.frame(
   Matches = nrow(q2_data),
@@ -161,7 +157,6 @@ write.csv(
 )
 
 #4.4 Opponent rank descriptive statistics
-
 rank_stats <- data.frame(
   Mean_Rank = mean(q2_data$opponent_rank),
   Median_Rank = median(q2_data$opponent_rank),
@@ -192,7 +187,6 @@ print(goal_frequency)
 print(rank_stats)
 
 # 5. EXPLORATORY GRAPHS
-# ----------------------------------------------------------
 library(ggplot2)
 
 # Define the output folder
@@ -362,7 +356,6 @@ matches[matches$goals_scored == 8, ]
 
 
 # 6. INITIAL POISSON REGRESSION MODELS
-# ----------------------------------------------------------
 # 6.1 Model 0: Intercept-only model
 m0 <- glm(
   goals_scored ~ 1,
@@ -495,7 +488,6 @@ summary(m4)
 
 
 # 7. MODEL COMPARISON AND SELECTION
-# ----------------------------------------------------------
 # 7.1 Compare candidate models using AIC and BIC
 
 model_comparison <- data.frame(
@@ -682,7 +674,6 @@ print(best_bic_model)
 
 
 # 8. PRELIMINARY MODEL INTERPRETATION
-# ----------------------------------------------------------
 # 8.1 Extract coefficients and confidence intervals
 coef_summary <- coef(summary(preferred_model))
 
@@ -927,7 +918,6 @@ print(selected_predictions)
 
 
 # 9. FINAL CHECKS AND HANDOVER
-# ----------------------------------------------------------
 # 9.1 Confirm candidate models converged
 convergence_check <- sapply(
   candidate_models,
