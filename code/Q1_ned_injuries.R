@@ -259,3 +259,24 @@ write.csv(diagnostic_stats,
 write.csv(goodness_of_fit,
           "outputs/diagnostic plots/Q1_goodness_of_fit.csv",
           row.names = FALSE)
+
+
+# 4c Interpretation and uncertainty
+
+odds_ratios <- exp(coef(model_reduced3)) # calculate odds ratios
+confidence_intervals <- exp(confint(model_reduced3)) # calculate 95% confidence intervals
+
+# Create final results table
+final_results <- data.frame(
+  Variable = names(odds_ratios),
+  Odds_ratio = odds_ratios,
+  Lower_95_CI = confidence_intervals[,1],
+  Upper_95_CI = confidence_intervals[,2]
+)
+
+print(final_results)
+
+# Export final results
+write.csv(final_results,
+          "outputs/final figures and tables/Q1_odds_ratios_and_CI.csv",
+          row.names = FALSE)
