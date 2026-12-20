@@ -628,6 +628,46 @@ model and statistical conclusions.
 final model validation pending.
 
 ---
+## Q2 model validation
+
+**Date:** 20/12/2026
+
+**Contributor:** Abel, with AI assistance
+
+**Decision:** Assess the additive Poisson model M3 using dispersion,
+residual, influence, rank-shape and sensitivity checks.
+
+**Evaluation:** The Pearson dispersion ratio was 0.990 (approximate
+p = 0.489), and the residual deviance ratio was 1.158 (approximate
+p = 0.221). These checks provide no clear evidence of overdispersion.
+The quadratic rank term improved deviance by 3.449 on one degree of
+freedom (p = 0.063). The rank relationship warrants caution at the
+extremes.
+
+The 8–0 home match at rank 24 had Cook's distance 0.639 and leverage
+0.162. It was the only observation above the Cook's distance screening
+cutoff of 4/46. With all matches, the home goal ratio was 2.000
+(95% CI 1.169–3.421) and the rank ratio was 1.056 (1.016–1.097).
+Without the match, these were 1.706 (0.975–2.984) and 1.034
+(0.993–1.077). Both intervals then included 1. The match materially
+affects the strength of the evidence and remains in the main analysis.
+
+The dataset has no opponent names. Using rank as a proxy gave 23
+home and away residual pairs, with exploratory correlation 0.337
+(95% CI −0.087 to 0.658). This check cannot establish independence.
+The optional random-intercept model was not fitted because glmmTMB
+was unavailable. The Pearson check did not trigger a negative-binomial fit.
+
+**Recommendation:** Retain M3 provisionally and report the sensitivity
+to the 8–0 match. Review the diagnostics and possible dependence with
+Samira before agreeing on the final model and report conclusions.
+
+**Evidence:** `code/Q2_abel_goals_scored.R`, the Q2 files in
+`outputs/diagnostic plots/`,
+`outputs/model comparisons/Q2_opponent_rank_linearity_check.csv`, and
+`outputs/final figures and tables/Q2_M3_eight_goal_sensitivity_coefficients.csv`.
+
+---
 # Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent

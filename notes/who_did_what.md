@@ -21,8 +21,7 @@ record whenever they complete a meaningful task.
 | 09/12/2026 | Samira | Q2 | Interpreted the preferred preliminary additive Poisson model, calculated expected goal ratios, percentage changes and 95% confidence intervals. Generated model-based predictions across opponent ranks and produced coefficient and prediction plots with confidence intervals. | `Q2_Samira_goals_scored.R` and five preliminary Q2 outputs in Final Figures and Tables |
 | 09/12/2026 | Samira | Q2 | Calculated and interpreted expected goal ratios, percentage changes and 95% confidence intervals for the preferred preliminary model. Generated predicted mean goals across opponent ranks and match locations. Produced coefficient and prediction plots, documented findings and identified potential figures for the final report. | `Q2_Samira_goals_scored.R`, `Q2_preliminary_coefficient_interpretation.csv`, `Q2_preliminary_model_predictions.csv`, `Q2_preliminary_selected_predictions.csv`, `Q2_preliminary_coefficient_plot.png`, `Q2_preliminary_prediction_plot.png` |
 | 09/12/2026 | Samira | Q2 | Conducted final reproducibility checks, reviewed preliminary analytical outputs, documented model selection and statistical findings, and prepared a structured handover outlining the remaining diagnostic and sensitivity analyses for Abel. | `Q2_Samira_goals_scored.R`, `Q2_handover.md`, `decision-notes.md` |
-
-
+| 20/12/2026 | Abel, with AI assistance | Q2 | Ran the Poisson validation, examined residuals and influence, compared rank shapes and the eight-goal sensitivity models, and explored paired residuals using rank as a proxy for opponent. Recorded the provisional recommendation and limitations. | `code/Q2_abel_goals_scored.R`, Q2 files in `outputs/diagnostic plots/`, `outputs/model comparisons/Q2_opponent_rank_linearity_check.csv`, `outputs/final figures and tables/Q2_M3_eight_goal_sensitivity_coefficients.csv`, `notes/decision_notes.md` |
 
 ## Instructions
 
