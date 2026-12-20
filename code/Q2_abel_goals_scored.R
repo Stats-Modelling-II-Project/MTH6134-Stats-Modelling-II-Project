@@ -356,6 +356,34 @@ write.csv(
   row.names = FALSE
 )
 
+# Explore dependence using paired home and away Pearson residuals.
+# Rank is a proxy here because the dataset does not name opponents.
+paired_rows <- data.frame(
+  opponent_id = opponent_id,
+  location = as.character(matches$home_away),
+  residual = residuals(m3, type = "pearson")
+)
+home_rows <- subset(paired_rows, location == "Home", select = c(opponent_id, residual))
+away_rows <- subset(paired_rows, location == "Away", select = c(opponent_id, residual))
+names(home_rows)[2] <- "home_residual"
+names(away_rows)[2] <- "away_residual"
+if (!anyDuplicated(home_rows$opponent_id) && !anyDuplicated(away_rows$opponent_id)) {
+  residual_pairs <- merge(home_rows, away_rows, by = "opponent_id")
+  if (nrow(residual_pairs) >= 3) {
+    paired_test <- cor.test(residual_pairs$home_residual, residual_pairs$away_residual)
+    paired_summary <- data.frame(
+      id_source = opponent_id_source,
+      pairs = nrow(residual_pairs),
+      correlation = unname(paired_test$estimate),
+      ci_95_low = paired_test$conf.int[1],
+      ci_95_high = paired_test$conf.int[2],
+      exploratory_p_value = paired_test$p.value
+    )
+    write.csv(residual_pairs, file.path(diagnostic_dir, "Q2_paired_residuals.csv"), row.names = FALSE)
+    write.csv(paired_summary, file.path(diagnostic_dir, "Q2_paired_residual_dependence.csv"), row.names = FALSE)
+  }
+}
+
 # If there are repeated opponents and glmmTMB is installed, fit a Poisson
 # random-intercept model as a dependence sensitivity check.
 if (any(opponent_counts$number_of_matches > 1)) {
